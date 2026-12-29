@@ -319,23 +319,6 @@ dialog:focus,dialog:focus-visible{outline:none}
 .formacts{display:flex;gap:10px;align-items:center;margin-top:4px}
 .formacts .sp{flex:1}
 
-/* ---------- read-only (visitor) mode ---------- */
-body.ro .topacts,body.ro .rdel,body.ro .ownonly,body.ro .cbadge-add{display:none!important}
-body.ro .row,body.ro .pc,body.ro .tk.static,body.ro .mrow,body.ro .dditem{cursor:default}
-body.ro .row:hover,body.ro .mrow:hover,body.ro .dditem:hover{transform:none}
-.rolabel{display:none;align-items:center;gap:8px;font-size:12px;color:#d6d6d6;background:rgba(255,255,255,.08);border:1px solid var(--line);padding:7px 14px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-body.ro .rolabel{display:inline-flex}
-dialog.own{width:min(400px,94vw)}
-.own form{display:grid;gap:12px;padding:26px 24px 22px}
-.own h2{font-size:22px;font-weight:700}
-.own p.sub{color:var(--muted);font-size:13px;line-height:1.6;margin-top:-6px}
-.own input{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;-webkit-appearance:none;appearance:none;height:48px}
-.own input:focus{border-color:var(--accent)}
-.omsg{font-size:13px;line-height:1.5;color:#ffb199}
-.omsg.ok{color:#7ddc9a}
-.omsg:empty{display:none}
-.olink{color:#cfcfcf;font-size:13px;text-decoration:underline;text-underline-offset:3px;text-align:center}
-
 /* ---------- mobile ---------- */
 @media(max-width:860px){
   :root{--side-w:0px}
@@ -417,7 +400,6 @@ dialog.own{width:min(400px,94vw)}
 <main class="main"><div class="inner">
   <div class="topbar">
     <div class="mark"><img src="data:image/png;base64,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" alt="เติมหนัง." height="44"></div>
-    <span class="rolabel">ผู้เข้าชม · อ่านอย่างเดียว</span>
     <div class="topacts">
       <button class="add ghostadd" id="btnAddPoster">＋ เพิ่มโปสเตอร์</button>
       <button class="add" id="btnAdd">＋ เพิ่มหนัง</button>
@@ -497,19 +479,14 @@ dialog.own{width:min(400px,94vw)}
     <p class="eyebrow">SETTINGS</p>
     <h2 class="ptitle">ตั้งค่า</h2>
     <div class="card">
-      <h3>เจ้าของเว็บ</h3>
-      <p id="ownTxt"></p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn" id="btnOwn"></button></div>
-    </div>
-    <div class="card">
       <h3>ซิงก์ข้อมูล</h3>
-      <p>ข้อมูลทั้งหมดบันทึกบนคลาวด์ (Supabase) เปิดจากเครื่องไหนก็เห็นข้อมูลชุดเดียวกัน เจ้าของบันทึกแล้วซิงก์ให้อัตโนมัติ ส่วนผู้เข้าชมจะเห็นข้อมูลล่าสุดแบบอ่านอย่างเดียว</p>
+      <p>ข้อมูลทั้งหมดบันทึกบนคลาวด์ (Supabase) เปิดจากเครื่องไหนก็เห็นข้อมูลชุดเดียวกัน บันทึกแล้วซิงก์ให้อัตโนมัติ</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
         <button class="btn ghost" id="btnSync">ซิงก์ตอนนี้</button>
         <span class="syncstat" id="syncStat">กำลังเชื่อมต่อ…</span>
       </div>
     </div>
-    <div class="card ownonly">
+    <div class="card">
       <h3>สำรอง / นำเข้าข้อมูล</h3>
       <p>ไฟล์สำรองไว้เก็บเอง นำเข้าแล้วจะเพิ่มหรืออัปเดตรายการตาม id โดยไม่ลบของที่มีอยู่</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -618,18 +595,6 @@ dialog.own{width:min(400px,94vw)}
   </form>
 </dialog>
 
-<dialog id="owndlg" class="own">
-  <form id="oForm" novalidate>
-    <h2 id="oTitle">เจ้าของเข้าสู่ระบบ</h2>
-    <p class="sub" id="oSub">เฉพาะเจ้าของเว็บเท่านั้นที่เพิ่ม แก้ไข และลบข้อมูลได้</p>
-    <input id="oEmail" type="email" inputmode="email" autocomplete="email" placeholder="อีเมล" required>
-    <input id="oPass" type="password" autocomplete="current-password" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" required>
-    <p class="omsg" id="oMsg"></p>
-    <div class="formacts"><button type="button" class="btn ghost" id="oCancel">ปิด</button><span class="sp"></span><button class="btn" type="submit" id="oGo">เข้าสู่ระบบ</button></div>
-    <button type="button" class="olink" id="oSwitch">สมัครบัญชีเจ้าของครั้งแรก</button>
-  </form>
-</dialog>
-
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -638,13 +603,9 @@ dialog.own{width:min(400px,94vw)}
   const FORMATS = ['Digital 2D', '3D', 'IMAX', 'IMAX 3D', '4DX', 'ScreenX', 'Dolby Atmos', 'Premium / Gold Class', 'อื่น ๆ'];
   const MAIN_FORMATS = ['Digital 2D', 'IMAX', 'ScreenX', '4DX', 'Dolby Atmos'];
   const readList = k => { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch { return []; } };
-  const AUTHK = 'termnang.auth.v1';
-  let auth = null;                                    // owner session { access, refresh, exp, user }; null = visitor (read only)
-  try { auth = JSON.parse(localStorage.getItem(AUTHK)); if (!auth || !auth.user || !auth.user.id) auth = null; } catch { auth = null; }
-  document.body.classList.toggle('ro', !auth);
-  let tickets = auth ? readList(STORE) : [], posters = auth ? readList(PSTORE) : [];
+  let tickets = readList(STORE), posters = readList(PSTORE);
   let syncHook = null;
-  const save = () => { if (!auth) return; try { localStorage.setItem(STORE, JSON.stringify(tickets)); localStorage.setItem(PSTORE, JSON.stringify(posters)); } catch {} if (syncHook) syncHook(); };
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify(tickets)); localStorage.setItem(PSTORE, JSON.stringify(posters)); } catch {} if (syncHook) syncHook(); };
   const DEFAULT_KEY = '5f290fddbe46b3517c024d444e4eb3bb';
   const getKey = () => DEFAULT_KEY;   // fixed TMDB key, no settings needed
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1174,7 +1135,6 @@ dialog.own{width:min(400px,94vw)}
     preview();
   });
   function openForm(t) {
-    if (!auth) return;
     editing = t ? t.id : null;
     draft = t ? { ...t } : { title: '', original: '', tmdbId: null, backdrop: '', poster: '', collected: '', format: 'Digital 2D', date: todayKey(), time: '19:00', rating: 0, gotPoster: false };
     draft.collected = draft.collected || '';
@@ -1194,7 +1154,6 @@ dialog.own{width:min(400px,94vw)}
     $('#dlg').showModal();
   }
   function deleteTicket(id) {
-    if (!auth) return false;
     const t = tickets.find(x => x.id === id); if (!t) return false;
     const linked = posters.some(p => p.ticketId === id);
     if (!confirm(`ลบตั๋วเรื่อง “${t.title}” ?` + (linked ? '\n(โปสเตอร์ที่สะสมไว้จะยังอยู่ในหน้าโปสเตอร์)' : ''))) return false;
@@ -1249,7 +1208,6 @@ dialog.own{width:min(400px,94vw)}
     ppreview(); syncPPick(); posterPicker.refresh();
   });
   function openPosterForm(p) {
-    if (!auth) return;
     pEditing = p ? p.id : null;
     pd = p ? { ...p } : { title: '', original: '', tmdbId: null, date: todayKey(), format: 'Digital 2D', image: '' };
     pd.pickedTitle = pd.title;
@@ -1313,7 +1271,7 @@ dialog.own{width:min(400px,94vw)}
   };
   $('#btnImport').onclick = () => $('#file').click();
   $('#file').addEventListener('change', async e => {
-    const f = e.target.files[0]; if (!f || !auth) return;
+    const f = e.target.files[0]; if (!f) return;
     try {
       const d = JSON.parse(await f.text());
       const ts = Array.isArray(d) ? d : d.tickets;                       // old backups are a plain list of tickets
@@ -1328,10 +1286,9 @@ dialog.own{width:min(400px,94vw)}
 
 
   /* ---------- cloud sync (Supabase project "film-log": tables movie_records / poster_records) ---------- */
-  const SBU = 'https://dspzpbttwpszoummbaja.supabase.co';
-  const SB = SBU + '/rest/v1', AUTH = SBU + '/auth/v1';
+  const SB = 'https://dspzpbttwpszoummbaja.supabase.co/rest/v1';
   const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRzcHpwYnR0d3Bzem91bW1iYWphIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg3NzUzMjIsImV4cCI6MjEwNDM1MTMyMn0.TAKIyzcM2PIRmdOjZ3Tm9ofFS8-qypw_oO7VqSSlXb8';
-  const hdrs = () => ({ apikey: SB_KEY, Authorization: 'Bearer ' + (auth ? auth.access : SB_KEY), 'Content-Type': 'application/json' });
+  const SB_H = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
   const SYNCED = 'termnang.synced.v2';
   const tmdbSize = (u, from, to) => String(u || '').replace('/t/p/' + from + '/', '/t/p/' + to + '/');
   const normFormat = f => /atmos/i.test(f || '') ? 'Dolby Atmos' : (f || 'Digital 2D');
@@ -1356,29 +1313,8 @@ dialog.own{width:min(400px,94vw)}
 
   let snapT = {}, snapP = {}, syncedOnce = false, pushTimer = 0, pushing = false, dirty = false;
   const setStat = (txt, cls) => { const e = $('#syncStat'); if (e) { e.textContent = txt; e.className = 'syncstat ' + (cls || ''); } };
-  /* ---- owner account (Supabase Auth over plain REST) ---- */
-  const saveAuth = () => { try { auth ? localStorage.setItem(AUTHK, JSON.stringify(auth)) : localStorage.removeItem(AUTHK); } catch {} };
-  const toSession = j => ({ access: j.access_token, refresh: j.refresh_token, exp: Date.now() / 1000 + (+j.expires_in || 3600), user: { id: j.user.id, email: j.user.email } });
-  async function authCall(path, body, token) {
-    const r = await fetch(AUTH + path, { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body || {}) });
-    let j = {}; try { j = await r.json(); } catch {}
-    if (!r.ok) { const e = new Error(j.msg || j.error_description || j.message || ('HTTP ' + r.status)); e.code = j.error_code || j.code || ''; e.status = r.status; throw e; }
-    return j;
-  }
-  let refreshing = null;
-  function ensureToken(force) {
-    if (!auth || (!force && auth.exp - Date.now() / 1000 > 60)) return Promise.resolve();
-    if (!refreshing) refreshing = (async () => {
-      try { const j = await authCall('/token?grant_type=refresh_token', { refresh_token: auth.refresh }); auth = toSession(j); saveAuth(); }
-      catch (e) { if (e.status >= 400 && e.status < 500 && e.status !== 429) { auth = null; saveAuth(); enterVisitor('เซสชันเจ้าของหมดอายุ เข้าสู่ระบบอีกครั้งเพื่อแก้ไขข้อมูล'); } throw e; }
-      finally { refreshing = null; }
-    })();
-    return refreshing;
-  }
-  const sb = async (path, opt = {}, retry = true) => {
-    await ensureToken();
-    const r = await fetch(SB + path, { ...opt, headers: { ...hdrs(), ...(opt.headers || {}) } });
-    if (r.status === 401 && auth && retry) { await ensureToken(true); return sb(path, opt, false); }
+  const sb = async (path, opt = {}) => {
+    const r = await fetch(SB + path, { ...opt, headers: { ...SB_H, ...(opt.headers || {}) } });
     if (!r.ok) throw new Error(path + ' ' + r.status);
     return opt.method && opt.method !== 'GET' ? null : r.json();
   };
@@ -1389,11 +1325,6 @@ dialog.own{width:min(400px,94vw)}
     const [mr, pr] = await Promise.all([sb('/movie_records?select=id,payload&order=created_at.asc&limit=5000'), sb('/poster_records?select=id,payload&order=created_at.asc&limit=5000')]);
     if (dirty || pushing) return false;
     const cT = mr.map(rowTicket), cP = pr.map(r => rowPoster(r, cT));
-    if (!auth) {                                                  // visitor: just mirror the owner's data, nothing is kept or sent back
-      const b4 = JSON.stringify([tickets, posters]);
-      tickets = cT; posters = cP; syncedOnce = true;
-      return b4 !== JSON.stringify([tickets, posters]);
-    }
     const known = readSynced(), cloudIds = new Set([...mr, ...pr].map(r => r.id));
     // items that exist only on this device and were never in the cloud = created offline -> keep and upload
     const newT = tickets.filter(t => !cloudIds.has(t.id) && !known.has(t.id));
@@ -1437,80 +1368,14 @@ dialog.own{width:min(400px,94vw)}
   async function syncNow(quiet) {
     try {
       if (dirty) { await push(); } 
-      else { setStat(auth ? 'กำลังซิงก์…' : 'กำลังอัปเดต…'); const ch = await pull(); if (ch) { bdUrl = null; render(); } setStat((auth ? 'ซิงก์แล้ว · ' : 'ข้อมูลล่าสุด · ') + new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }), 'ok'); }
+      else { setStat('กำลังซิงก์…'); const ch = await pull(); if (ch) { bdUrl = null; render(); } setStat('ซิงก์แล้ว · ' + new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }), 'ok'); }
     } catch { if (!quiet || !syncedOnce) setStat('เชื่อมต่อคลาวด์ไม่ได้ — ใช้ข้อมูลที่เก็บในเครื่อง', 'bad'); }
   }
-  syncHook = () => { if (auth) schedulePush(); };
+  syncHook = schedulePush;
   $('#btnSync').onclick = () => syncNow(false);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncNow(true); });
   window.addEventListener('online', () => syncNow(true));
   setInterval(() => { if (!document.hidden) syncNow(true); }, 45000);
-
-  /* ---------- owner login / visitor mode ---------- */
-  let oMode = 'in';
-  function updateOwner() {
-    document.body.classList.toggle('ro', !auth);
-    const t = $('#ownTxt'), b = $('#btnOwn');
-    if (auth) { t.textContent = 'เข้าสู่ระบบเป็นเจ้าของ (' + auth.user.email + ') เพิ่ม แก้ไข และลบข้อมูลได้'; b.textContent = 'ออกจากระบบ'; b.className = 'btn ghost'; b.onclick = ownerOut; }
-    else { t.textContent = 'ตอนนี้ดูแบบผู้เข้าชม เห็นข้อมูลล่าสุดแต่แก้ไขไม่ได้ ถ้าเป็นเจ้าของเว็บให้เข้าสู่ระบบ'; b.textContent = 'เจ้าของเข้าสู่ระบบ'; b.className = 'btn'; b.onclick = openOwn; }
-  }
-  function setOMode(m) {
-    oMode = m;
-    $('#oTitle').textContent = m === 'in' ? 'เจ้าของเข้าสู่ระบบ' : 'สมัครบัญชีเจ้าของ';
-    $('#oGo').textContent = m === 'in' ? 'เข้าสู่ระบบ' : 'สมัคร';
-    $('#oSwitch').textContent = m === 'in' ? 'สมัครบัญชีเจ้าของครั้งแรก' : 'มีบัญชีแล้ว เข้าสู่ระบบ';
-    $('#oPass').autocomplete = m === 'in' ? 'current-password' : 'new-password';
-    $('#oMsg').textContent = ''; $('#oMsg').className = 'omsg';
-  }
-  function openOwn() { setOMode('in'); $('#owndlg').showModal(); }
-  $('#oSwitch').onclick = () => setOMode(oMode === 'in' ? 'up' : 'in');
-  $('#oCancel').onclick = () => $('#owndlg').close();
-  const ownMsg = e => {
-    const c = (e.code || '') + ' ' + (e.message || '');
-    if (e instanceof TypeError || /failed to fetch|network/i.test(c)) return 'เชื่อมต่อไม่ได้ ลองตรวจอินเทอร์เน็ตแล้วลองใหม่';
-    if (/invalid_credentials|invalid login/i.test(c)) return 'อีเมลหรือรหัสผ่านไม่ถูกต้อง';
-    if (/already|exists/i.test(c)) return 'อีเมลนี้สมัครไว้แล้ว กด "มีบัญชีแล้ว เข้าสู่ระบบ"';
-    if (/not_confirmed|not confirmed/i.test(c)) return 'ยังไม่ได้ยืนยันอีเมล กดลิงก์ในอีเมลก่อน แล้วกลับมาเข้าสู่ระบบ';
-    if (/weak|least 6|password/i.test(c)) return 'รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร';
-    if (/rate|429|too many/i.test(c)) return 'ลองถี่เกินไป รอสักครู่แล้วลองใหม่';
-    return 'ไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้ง');
-  };
-  function enterOwner() {                                  // load this device's saved data and start syncing as the owner
-    clearTimeout(pushTimer);
-    tickets = readList(STORE); posters = readList(PSTORE); migrate();
-    snapT = {}; snapP = {}; syncedOnce = false; dirty = false; pushing = false; bdUrl = null;
-    updateOwner(); render(); syncNow(false);
-  }
-  function enterVisitor(msg) {
-    clearTimeout(pushTimer);
-    tickets = []; posters = []; snapT = {}; snapP = {}; syncedOnce = false; dirty = false; pushing = false; bdUrl = null;
-    updateOwner(); render(); syncNow(false); if (msg) setStat(msg, 'bad');
-  }
-  $('#oForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = $('#oEmail').value.trim(), password = $('#oPass').value, m = $('#oMsg'), go = $('#oGo');
-    m.className = 'omsg';
-    if (!/.+@.+\..+/.test(email)) { m.textContent = 'กรอกอีเมลให้ถูกต้อง'; return; }
-    if (password.length < 6) { m.textContent = 'รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร'; return; }
-    go.disabled = true; m.textContent = 'กำลังดำเนินการ…';
-    try {
-      let j;
-      if (oMode === 'up') {
-        j = await authCall('/signup', { email, password });
-        if (!j.access_token) {
-          try { j = await authCall('/token?grant_type=password', { email, password }); }
-          catch (er) { m.className = /not_confirmed|not confirmed/i.test((er.code || '') + er.message) ? 'omsg ok' : 'omsg'; m.textContent = m.className === 'omsg ok' ? 'สมัครแล้ว ส่งอีเมลยืนยันไปที่ ' + email + ' กดลิงก์ในอีเมลก่อน แล้วกลับมากด "เข้าสู่ระบบ"' : ownMsg(er); go.disabled = false; return; }
-        }
-      } else j = await authCall('/token?grant_type=password', { email, password });
-      auth = toSession(j); saveAuth(); $('#oPass').value = ''; go.disabled = false; $('#owndlg').close(); enterOwner();
-    } catch (er) { m.textContent = ownMsg(er); go.disabled = false; }
-  });
-  async function ownerOut() {
-    if (dirty && !confirm('ยังมีข้อมูลที่ยังไม่ได้ซิงก์ขึ้นคลาวด์ ออกจากระบบตอนนี้ส่วนนั้นอาจไม่ถูกบันทึก ต้องการออกไหม?')) return;
-    const a = auth;
-    try { if (a) await authCall('/logout', {}, a.access); } catch {}
-    auth = null; saveAuth(); enterVisitor();
-  }
 
   $('#ddClose').onclick = () => $('#ddlg').close();
   $('#ddList').addEventListener('click', e => {
@@ -1518,7 +1383,6 @@ dialog.own{width:min(400px,94vw)}
     const t = tickets.find(x => x.id === it.dataset.id);
     if (t) { $('#ddlg').close(); openForm(t); }
   });
-  updateOwner();
   route();
   syncNow(false);
 })();
