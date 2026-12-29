@@ -934,7 +934,7 @@ dialog:focus,dialog:focus-visible{outline:none}
   const PRETTY = /^https?:$/.test(location.protocol) && !/github\.io$/.test(location.hostname);
   const urlOf = p => PRETTY ? (p === 'home' ? '/' : '/' + p) : (p === 'home' ? location.pathname + location.search : '#/' + p);
   const curPage = () => PRETTY ? location.pathname.replace(/^\/+|\/+$/g, '') : location.hash.replace('#/', '');
-  function go(p) { if (curPage() === p || (p === 'home' && !curPage())) { route(); return; } history.pushState(null, '', urlOf(p)); route(); }
+  function navTo(p) { if (curPage() === p || (p === 'home' && !curPage())) { route(); return; } history.pushState(null, '', urlOf(p)); route(); }
   function route() {
     if (PRETTY && /^#\//.test(location.hash)) history.replaceState(null, '', urlOf(location.hash.slice(2)) );   // old #/list links
     const p = curPage();
@@ -952,7 +952,7 @@ dialog:focus,dialog:focus-visible{outline:none}
   addEventListener('popstate', route); addEventListener('hashchange', route);
   document.addEventListener('click', e => {
     const a = e.target.closest('a.nav'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    e.preventDefault(); go(a.dataset.page);
+    e.preventDefault(); navTo(a.dataset.page);
   });
 
   /* ---------- carousel + calendar nav + filters ---------- */
